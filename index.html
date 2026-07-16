@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adji Farimata Cissé — Étudiante en Génie Logiciel</title>
+<meta name="description" content="Portfolio d'Adji Farimata Cissé, étudiante en Génie Logiciel à l'ISI, Dakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-dark:#0A3B40;
+    --teal:#0F5257;
+    --teal-tint:#E7F0EF;
+    --gold:#C9A227;
+    --gold-soft:#E7CE84;
+    --bg:#FAF8F4;
+    --paper:#FFFFFF;
+    --ink:#1B1B1B;
+    --ink-soft:#5B5B5B;
+    --line:#E4DFD4;
+
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'IBM Plex Sans', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+
+    --maxw:1080px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;}
+  ::selection{background:var(--gold-soft);}
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--teal);
+    outline-offset:3px;
+  }
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 32px;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,248,244,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:72px;
+  }
+  .logo{
+    font-family:var(--font-mono); font-weight:600; font-size:18px;
+    letter-spacing:0.02em;
+    display:flex; align-items:center; gap:10px;
+    text-decoration:none;
+  }
+  .logo .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);}
+  .navlinks{display:flex; gap:36px; list-style:none; margin:0; padding:0;}
+  .navlinks a{
+    font-size:14px; font-weight:500; text-decoration:none; color:var(--ink-soft);
+    position:relative; padding:4px 0;
+  }
+  .navlinks a::after{
+    content:""; position:absolute; left:0; right:0; bottom:-2px; height:2px;
+    background:var(--gold); transform:scaleX(0); transform-origin:left;
+    transition:transform .25s ease;
+  }
+  .navlinks a:hover{color:var(--ink);}
+  .navlinks a:hover::after{transform:scaleX(1);}
+  .navtoggle{display:none;}
+
+  @media (max-width:720px){
+    .navlinks{
+      position:fixed; inset:72px 0 auto 0; background:var(--paper);
+      flex-direction:column; gap:0; border-bottom:1px solid var(--line);
+      transform:translateY(-8px); opacity:0; pointer-events:none;
+      transition:all .2s ease;
+    }
+    .navlinks.open{transform:translateY(0); opacity:1; pointer-events:auto;}
+    .navlinks li{border-top:1px solid var(--line);}
+    .navlinks a{display:block; padding:16px 32px;}
+    .navtoggle{
+      display:block; background:none; border:none; cursor:pointer;
+      font-family:var(--font-mono); font-size:22px; color:var(--ink);
+    }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{padding:96px 0 72px;}
+  .hero .wrap{display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;}
+  @media (max-width:860px){ .hero .wrap{grid-template-columns:1fr;} }
+
+  .eyebrow{
+    font-family:var(--font-mono); font-size:13px; color:var(--teal);
+    letter-spacing:.08em; text-transform:uppercase; margin:0 0 18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--gold);}
+
+  h1.name{
+    font-family:var(--font-display); font-weight:700;
+    font-size:clamp(2.4rem, 5vw, 3.6rem); line-height:1.04; margin:0 0 18px;
+    letter-spacing:-0.01em;
+  }
+  h1.name em{
+    font-style:normal; color:var(--teal);
+    border-bottom:3px solid var(--gold);
+  }
+  .hero-sub{
+    font-size:17px; color:var(--ink-soft); max-width:46ch; margin:0 0 32px;
+  }
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--font-body); font-weight:600; font-size:14.5px;
+    padding:13px 24px; border-radius:3px; text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px; border:1px solid transparent;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--teal); color:#fff;}
+  .btn-primary:hover{box-shadow:0 8px 20px -8px rgba(15,82,87,.55);}
+  .btn-ghost{background:transparent; color:var(--ink); border-color:var(--line);}
+  .btn-ghost:hover{border-color:var(--teal); color:var(--teal);}
+
+  /* signature code block */
+  .code-card{
+    background:var(--teal-dark); border-radius:10px; overflow:hidden;
+    box-shadow:0 30px 60px -30px rgba(10,59,64,.55);
+    font-family:var(--font-mono); font-size:14px;
+  }
+  .code-top{
+    display:flex; align-items:center; gap:8px; padding:12px 16px;
+    background:rgba(255,255,255,.05); border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .code-top span{width:10px; height:10px; border-radius:50%; display:inline-block;}
+  .code-top span:nth-child(1){background:#E5645B;}
+  .code-top span:nth-child(2){background:#E5B84B;}
+  .code-top span:nth-child(3){background:#57C29A;}
+  .code-title{margin-left:8px; font-size:12px; color:rgba(255,255,255,.45);}
+  .code-body{padding:22px 22px 26px; color:#EAF3F2;}
+  .code-body .ln{color:rgba(255,255,255,.28); display:inline-block; width:1.6em; user-select:none;}
+  .code-body .kw{color:var(--gold-soft); font-weight:600;}
+  .code-body .cls{color:#8FD3C7;}
+  .code-body .str{color:#D9C08A;}
+  .code-body .prop{color:#B9E3DC;}
+  .code-body .com{color:rgba(255,255,255,.35); font-style:italic;}
+  .cursor{
+    display:inline-block; width:7px; height:15px; background:var(--gold);
+    margin-left:3px; vertical-align:-2px; animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{ 50%{opacity:0;} }
+  @media (prefers-reduced-motion:reduce){ .cursor{animation:none;} }
+
+  /* ---------- SECTION shell ---------- */
+  section{padding:76px 0;}
+  .section-head{margin-bottom:40px;}
+  .section-tag{
+    font-family:var(--font-mono); font-size:12.5px; color:var(--teal);
+    text-transform:uppercase; letter-spacing:.08em; margin:0 0 10px;
+  }
+  h2.section-title{
+    font-family:var(--font-display); font-size:clamp(1.6rem,3vw,2.1rem);
+    margin:0; letter-spacing:-.01em;
+  }
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:none;}
+  @media (prefers-reduced-motion:reduce){ .reveal{opacity:1; transform:none; transition:none;} }
+
+  /* ---------- PROFIL ---------- */
+  #profil .wrap{padding:0;}
+  .profil-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;}
+  @media (max-width:860px){
+    .profil-grid{grid-template-columns:1fr; gap:28px;}
+    .uml-card{order:-1;}
+  }
+  .profil-text p{font-size:16.5px; color:var(--ink-soft); margin:0 0 16px;}
+  .profil-text .pull{
+    font-family:var(--font-display); font-size:1.3rem; color:var(--teal-dark);
+    line-height:1.35; margin:28px 0 0; padding-left:18px;
+    border-left:3px solid var(--gold);
+  }
+
+  /* UML class card signature element */
+  .uml-card{
+    background:var(--paper); border:1.5px solid var(--teal-dark); border-radius:6px;
+    box-shadow:8px 8px 0 0 var(--teal-tint);
+    font-family:var(--font-mono); font-size:13.5px;
+    max-width:400px; margin:0 auto;
+  }
+  .uml-title{
+    text-align:center; padding:16px 18px; border-bottom:1.5px solid var(--teal-dark);
+    background:var(--teal-dark);
+  }
+  .uml-title .stereo{
+    display:block; font-size:10.5px; color:var(--gold-soft); letter-spacing:.08em;
+    margin-bottom:4px;
+  }
+  .uml-title .cname{
+    font-family:var(--font-display); font-weight:700; font-size:16.5px; color:#fff;
+  }
+  .uml-section{padding:16px 20px; border-bottom:1px solid var(--line);}
+  .uml-section:last-child{border-bottom:none;}
+  .uml-label{
+    font-size:10.5px; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--gold); margin:0 0 10px;
+  }
+  .uml-row{
+    display:flex; gap:8px; padding:4px 0; color:var(--ink); line-height:1.5;
+    flex-wrap:wrap;
+  }
+  .uml-row .vis{color:var(--teal); font-weight:700; flex:none;}
+  .uml-row .k{color:var(--ink-soft);}
+  .uml-row .t{color:var(--teal-dark); font-style:italic;}
+  a.uml-row{
+    text-decoration:none; border-radius:4px; margin:0 -8px; padding:6px 8px;
+    transition:background .15s ease;
+  }
+  a.uml-row:hover{background:var(--teal-tint);}
+  a.uml-row .k{color:var(--teal-dark); font-weight:600;}
+
+  /* ---------- COMPETENCES ---------- */
+  .skill-groups{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  @media (max-width:780px){ .skill-groups{grid-template-columns:1fr;} }
+  .skill-card{background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:26px;}
+  .skill-card h3{
+    font-family:var(--font-mono); font-size:13px; text-transform:uppercase;
+    letter-spacing:.06em; color:var(--ink-soft); margin:0 0 16px;
+  }
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-size:13.5px; font-weight:500; padding:6px 12px; border-radius:20px;
+    background:var(--teal-tint); color:var(--teal-dark);
+  }
+
+  /* ---------- PROJETS ---------- */
+  .flagship{
+    background:linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+    color:#fff; border-radius:14px; padding:38px 40px; margin-bottom:28px;
+    display:grid; grid-template-columns:1fr auto; gap:24px; align-items:center;
+  }
+  @media (max-width:700px){ .flagship{grid-template-columns:1fr;} }
+  .flagship .badge{
+    display:inline-block; font-family:var(--font-mono); font-size:11.5px;
+    text-transform:uppercase; letter-spacing:.08em; background:rgba(255,255,255,.12);
+    padding:5px 11px; border-radius:20px; margin-bottom:14px; color:var(--gold-soft);
+  }
+  .flagship h3{font-family:var(--font-display); font-size:1.5rem; margin:0 0 10px;}
+  .flagship p{margin:0; color:rgba(255,255,255,.82); max-width:56ch; font-size:15px;}
+  .flagship .tags{display:flex; gap:8px; flex-wrap:wrap; margin-top:16px;}
+  .flagship .tags span{
+    font-size:12px; font-family:var(--font-mono); background:rgba(255,255,255,.1);
+    padding:4px 10px; border-radius:20px;
+  }
+  .flagship-arrow{
+    width:52px; height:52px; border-radius:50%; border:1px solid rgba(255,255,255,.35);
+    display:flex; align-items:center; justify-content:center; font-size:20px; color:var(--gold-soft);
+    text-decoration:none; transition:background .15s ease, transform .15s ease;
+  }
+  .flagship-arrow:hover{background:rgba(255,255,255,.12); transform:scale(1.05);}
+
+  .project-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+  @media (max-width:700px){ .project-grid{grid-template-columns:1fr;} }
+  .project-card{
+    background:var(--paper); border:1px solid var(--line); border-radius:10px;
+    padding:24px; transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .project-card:hover{
+    transform:translateY(-4px); border-color:var(--teal);
+    box-shadow:0 16px 32px -20px rgba(15,82,87,.35);
+  }
+  .project-top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:10px;}
+  .project-card h4{font-family:var(--font-display); font-size:1.05rem; margin:0;}
+  .tag{
+    font-family:var(--font-mono); font-size:11px; white-space:nowrap;
+    color:var(--teal); background:var(--teal-tint); padding:4px 9px; border-radius:20px;
+  }
+  .project-card p{margin:0; font-size:14.5px; color:var(--ink-soft);}
+  .project-kind{font-size:12px; color:var(--gold); font-family:var(--font-mono); margin:0 0 6px;}
+  .project-link{
+    display:inline-block; margin-top:12px; font-size:13px; font-weight:600;
+    font-family:var(--font-mono); color:var(--teal); text-decoration:none;
+    border-bottom:1px solid transparent;
+  }
+  .project-link:hover{border-color:var(--teal);}
+  .see-all{text-align:center; margin-top:36px;}
+  .see-all a{
+    font-family:var(--font-mono); font-size:14px; font-weight:600; color:var(--teal);
+    text-decoration:none; border-bottom:1px solid var(--gold); padding-bottom:2px;
+  }
+  .see-all a:hover{color:var(--teal-dark);}
+
+  /* ---------- FORMATION ---------- */
+  .timeline{border-left:2px solid var(--line); padding-left:28px; display:flex; flex-direction:column; gap:36px;}
+  .tl-item{position:relative;}
+  .tl-item::before{
+    content:""; position:absolute; left:-33.5px; top:4px; width:11px; height:11px;
+    border-radius:50%; background:var(--gold); border:3px solid var(--bg); box-shadow:0 0 0 1px var(--gold);
+  }
+  .tl-date{font-family:var(--font-mono); font-size:12.5px; color:var(--teal); margin:0 0 6px;}
+  .tl-item h4{font-family:var(--font-display); font-size:1.1rem; margin:0 0 6px;}
+  .tl-item p{margin:0; color:var(--ink-soft); font-size:14.5px;}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  #contact{
+    background:var(--teal-dark); color:#fff; border-radius:18px 18px 0 0; margin-top:20px;
+  }
+  #contact .section-tag{color:var(--gold-soft);}
+  #contact h2.section-title{color:#fff;}
+  .contact-wrap{display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:end;}
+  @media (max-width:780px){ .contact-wrap{grid-template-columns:1fr;} }
+  #contact p.lead{color:rgba(255,255,255,.78); max-width:48ch; font-size:16px;}
+  .contact-list{list-style:none; margin:24px 0 0; padding:0; display:flex; flex-direction:column; gap:14px;}
+  .contact-list a{
+    text-decoration:none; font-size:15px; display:flex; gap:10px; align-items:center;
+    color:#fff; border-bottom:1px solid transparent;
+  }
+  .contact-list a:hover{border-color:var(--gold);}
+  .contact-list .k{font-family:var(--font-mono); font-size:12px; color:var(--gold-soft); width:78px; flex:none;}
+  footer.bottom{
+    border-top:1px solid rgba(255,255,255,.12); margin-top:44px; padding-top:22px;
+    font-size:13px; color:rgba(255,255,255,.5); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#top" class="logo"><span class="dot"></span>AFC.dev</a>
+    <button class="navtoggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <ul class="navlinks" id="navLinks">
+      <li><a href="#profil">Profil</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#formation">Formation</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Portfolio — Génie Logiciel</p>
+        <h1 class="name">Adji Farimata Cissé,<br>future <em>ingénieure logiciel</em></h1>
+        <p class="hero-sub">Étudiante en 2ᵉ année de Génie Logiciel à l'Institut Supérieur d'Informatique (ISI), Dakar. Je conçois des systèmes de gestion et des sites web, du modèle UML jusqu'au code.</p>
+        <div class="cta-row">
+          <a href="#projets" class="btn btn-primary">Voir mes projets →</a>
+          <a href="#contact" class="btn btn-ghost">Me contacter</a>
+        </div>
+      </div>
+
+      <div class="code-card" role="img" aria-label="Bloc de code stylisé présentant le profil d'Adji sous forme de classe Java">
+        <div class="code-top">
+          <span></span><span></span><span></span>
+          <span class="code-title">Profil.java</span>
+        </div>
+        <div class="code-body">
+<div><span class="ln">1</span><span class="kw">public class</span> <span class="cls">AdjiFarimataCisse</span> <span class="kw">extends</span> <span class="cls">SoftwareEngineer</span> {</div>
+<div><span class="ln">2</span>&nbsp;&nbsp;<span class="prop">formation</span> = <span class="str">"Génie Logiciel — ISI"</span>;</div>
+<div><span class="ln">3</span>&nbsp;&nbsp;<span class="prop">niveau</span> = <span class="str">"2ème année"</span>;</div>
+<div><span class="ln">4</span>&nbsp;&nbsp;<span class="prop">langages</span> = [<span class="str">"Java"</span>, <span class="str">"Python"</span>, <span class="str">"PHP"</span>, …];</div>
+<div><span class="ln">5</span>&nbsp;&nbsp;<span class="prop">approche</span> = <span class="str">"modéliser avant de coder"</span>;</div>
+<div><span class="ln">6</span>&nbsp;&nbsp;<span class="com">// 10 projets livrés, du desktop au web</span><span class="cursor"></span></div>
+<div><span class="ln">7</span>}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="profil">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="section-tag">01 · Profil</p>
+        <h2 class="section-title">Qui je suis</h2>
+      </div>
+      <div class="wrap" style="padding:0;">
+        <div class="profil-grid reveal">
+          <div class="profil-text">
+            <p>Étudiante en 2ᵉ année de Génie Logiciel à l'Institut Supérieur d'Informatique (ISI), je construis des projets concrets de bout en bout depuis ma 1ère année — des systèmes de gestion en PHP jusqu'à une application desktop en Java et sa version web en Python/Flask.</p>
+            <p>Curieuse et méthodique, j'aime poser le modèle avant d'écrire la première ligne de code.</p>
+            <p class="pull">« Comprendre un problème avant de le résoudre. »</p>
+          </div>
+
+          <div class="uml-card">
+            <div class="uml-title">
+              <span class="stereo">&laquo;classe&raquo;</span>
+              <span class="cname">AdjiFarimataCissé</span>
+            </div>
+            <div class="uml-section">
+              <p class="uml-label">Attributs</p>
+              <div class="uml-row"><span class="vis">+</span><span class="k">localisation</span><span>:</span><span class="t">Dakar, Sénégal</span></div>
+              <div class="uml-row"><span class="vis">+</span><span class="k">formation</span><span>:</span><span class="t">Génie Logiciel, ISI</span></div>
+              <div class="uml-row"><span class="vis">+</span><span class="k">langues</span><span>:</span><span class="t">Français, Anglais</span></div>
+            </div>
+            <div class="uml-section">
+              <p class="uml-label">Méthodes</p>
+              <a class="uml-row" href="#projets"><span class="vis">+</span><span class="k">voirProjets()</span><span>:</span><span class="t">List&lt;Projet&gt;</span></a>
+              <a class="uml-row" href="https://github.com/farimah12" target="_blank" rel="noopener"><span class="vis">+</span><span class="k">voirGitHub()</span><span>:</span><span class="t">URL</span></a>
+              <a class="uml-row" href="#contact"><span class="vis">+</span><span class="k">contacter()</span><span>:</span><span class="t">void</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="competences">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="section-tag">02 · Compétences</p>
+        <h2 class="section-title">Ce que je sais utiliser</h2>
+      </div>
+      <div class="skill-groups reveal">
+        <div class="skill-card">
+          <h3>Langages maîtrisés</h3>
+          <div class="chips">
+            <span class="chip">Java</span><span class="chip">Python</span><span class="chip">PHP</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Notions</h3>
+          <div class="chips">
+            <span class="chip">C</span><span class="chip">C++</span><span class="chip">JavaScript</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Web</h3>
+          <div class="chips">
+            <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">WordPress</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Bases de données</h3>
+          <div class="chips">
+            <span class="chip">MySQL</span><span class="chip">PostgreSQL</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Modélisation</h3>
+          <div class="chips">
+            <span class="chip">UML</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Outils</h3>
+          <div class="chips">
+            <span class="chip">Git</span><span class="chip">GitHub</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projets">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="section-tag">03 · Projets</p>
+        <h2 class="section-title">Ce que j'ai construit</h2>
+      </div>
+
+      <div class="flagship reveal">
+        <div>
+          <span class="badge">Projet phare</span>
+          <h3>EduManager</h3>
+          <p>Application de gestion académique complète : classes, niveaux, étudiants, notes, modules et bulletins — avec un module qui prédit le risque de décrochage des étudiants à partir de leur moyenne.</p>
+          <div class="tags"><span>PHP / MySQL</span><span>Prédiction de décrochage</span></div>
+        </div>
+        <a href="https://github.com/farimah12" target="_blank" rel="noopener" class="flagship-arrow" aria-label="Voir EduManager sur GitHub">→</a>
+      </div>
+
+      <div class="project-grid reveal">
+        <div class="project-card">
+          <div class="project-top"><h4>Mini Banque</h4><span class="tag">PHP / MySQL</span></div>
+          <p class="project-kind">Projet personnel</p>
+          <p>Gestion des utilisateurs, clients, comptes et transactions (dépôts/retraits) d'une agence bancaire.</p>
+          <a class="project-link" href="https://github.com/farimah12/Mini-Banque" target="_blank" rel="noopener">Voir sur GitHub →</a>
+        </div>
+        <div class="project-card">
+          <div class="project-top"><h4>Gestion pharmaceutique</h4><span class="tag">PHP / MySQL</span></div>
+          <p class="project-kind">Projet personnel</p>
+          <p>Suivi des médicaments, catégories, ventes et alertes de stock/péremption, avec 3 rôles utilisateurs.</p>
+        </div>
+        <div class="project-card">
+          <div class="project-top"><h4>Gestion des inscriptions</h4><span class="tag">PHP / MySQL</span></div>
+          <p class="project-kind">Projet personnel</p>
+          <p>Gestion des classes, élèves et paiements de mensualités d'un établissement scolaire.</p>
+        </div>
+        <div class="project-card">
+          <div class="project-top"><h4>Gestion d'une Daara</h4><span class="tag">Java</span></div>
+          <p class="project-kind">Projet académique</p>
+          <p>Application desktop (Java/Hibernate) pour le suivi des maîtres, classes, talibés et de leur progression.</p>
+        </div>
+        <div class="project-card">
+          <div class="project-top"><h4>Daara_SAAS</h4><span class="tag">Flask / PostgreSQL</span></div>
+          <p class="project-kind">Projet académique</p>
+          <p>Version web du même concept, reconstruite en Python/Flask pour comparer les deux approches.</p>
+        </div>
+        <div class="project-card">
+          <div class="project-top"><h4>Tresca BTP</h4><span class="tag">WordPress</span></div>
+          <p class="project-kind">Projet académique</p>
+          <p>Site vitrine réalisé avec WordPress pour une entreprise de BTP.</p>
+        </div>
+        <div class="project-card">
+          <div class="project-top"><h4>Luxora</h4><span class="tag">WordPress</span></div>
+          <p class="project-kind">Projet académique</p>
+          <p>Site e-commerce pour la vente d'accessoires en ligne.</p>
+        </div>
+        <div class="project-card">
+          <div class="project-top"><h4>Farifit</h4><span class="tag">WordPress</span></div>
+          <p class="project-kind">Projet académique</p>
+          <p>Site e-commerce dédié à la vente d'accessoires et de vêtements de fitness.</p>
+        </div>
+        <div class="project-card">
+          <div class="project-top"><h4>SunuPharma</h4><span class="tag">C</span></div>
+          <p class="project-kind">Projet académique</p>
+          <p>Gestion d'une pharmacie développée en langage C.</p>
+        </div>
+        <div class="project-card">
+          <div class="project-top"><h4>Atelier de couture</h4><span class="tag">C++</span></div>
+          <p class="project-kind">Projet académique</p>
+          <p>Application de gestion d'un atelier de couture développée en C++.</p>
+        </div>
+      </div>
+
+      <p class="see-all reveal"><a href="https://github.com/farimah12" target="_blank" rel="noopener">Voir tous mes projets sur GitHub →</a></p>
+    </div>
+  </section>
+
+  <section id="formation">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="section-tag">04 · Formation</p>
+        <h2 class="section-title">Mon parcours</h2>
+      </div>
+      <div class="timeline reveal">
+        <div class="tl-item">
+          <p class="tl-date">2024 — Présent</p>
+          <h4>Licence en Génie Logiciel — Institut Supérieur d'Informatique (ISI)</h4>
+          <p>2ᵉ année de licence.</p>
+        </div>
+        <div class="tl-item">
+          <p class="tl-date">2024</p>
+          <h4>Baccalauréat, série S2</h4>
+          <p>Obtenu en 2024.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-wrap">
+      <div>
+        <p class="section-tag">05 · Contact</p>
+        <h2 class="section-title">Travaillons ensemble</h2>
+        <p class="lead">Toujours partante pour échanger sur un projet, une opportunité, ou simplement parler développement. N'hésitez pas à me contacter, je réponds rapidement.</p>
+      </div>
+      <ul class="contact-list">
+        <li><a href="mailto:adjifarimahcisse@gmail.com"><span class="k">Email</span> adjifarimahcisse@gmail.com</a></li>
+        <li><a href="tel:+221784550657"><span class="k">Téléphone</span> 78 455 06 57</a></li>
+        <li><a href="https://github.com/farimah12" target="_blank" rel="noopener"><span class="k">GitHub</span> github.com/farimah12</a></li>
+        <li><a href="#"><span class="k">Localisation</span> Dakar, Sénégal</a></li>
+      </ul>
+    </div>
+    <footer class="bottom">
+      <span>© 2026 Adji Farimata Cissé</span>
+      <span>Construit avec HTML, CSS &amp; un peu de Java dans l'esprit.</span>
+    </footer>
+  </div>
+</section>
+
+<script>
+  // mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', false);
+  }));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
